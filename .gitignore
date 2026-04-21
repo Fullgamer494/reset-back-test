@@ -57,11 +57,5 @@ pids
 .env
 .env.development
 
-# Diagnostic reports (https://nodejs.org/api/report.html)
-report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
-
-postman_collection_errors.json
-postman_collection_valid.json
-postman_collection_brevo.json
-
-instrucciones.md
+# Utils
+docs/

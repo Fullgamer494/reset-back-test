@@ -12,7 +12,7 @@ export class RegisterUserUseCase {
     private readonly userRepo: UserRepository,
     private readonly tokenRepo: VerificationTokenRepository,
     private readonly mailService: MailService,
-  ) {}
+  ) { }
 
   async execute(dto: RegisterDto) {
     const existing = await this.userRepo.findByEmailIncludeDeleted(dto.email);
@@ -40,13 +40,24 @@ export class RegisterUserUseCase {
 
     const passwordHash = await bcrypt.hash(dto.password, 10);
 
+    // Mapeo de respaldo para adicciones estándar (Seguridad de datos)
+    let finalClassification = dto.classification;
+    if (!finalClassification && dto.addictionName) {
+      const lowerName = dto.addictionName.toLowerCase();
+      if (['alcohol', 'drogas'].includes(lowerName)) {
+        finalClassification = 'Sustancias';
+      } else if (['apuestas', 'videojuegos', 'celular', 'sexo'].includes(lowerName)) {
+        finalClassification = 'Conductual';
+      }
+    }
+
     const user = await this.userRepo.create({
       name: dto.name,
       email: dto.email,
       passwordHash,
       role: dto.role,
       addictionName: dto.addictionName,
-      classification: dto.classification,
+      classification: finalClassification,
     });
 
     const token = crypto.randomBytes(32).toString('hex');
