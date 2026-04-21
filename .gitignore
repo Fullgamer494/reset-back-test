@@ -1,5 +1,5 @@
 # compiled output
-# /dist <-- Removido para permitir despliegue pre-compilado
+/dist
 /node_modules
 /build
 /test/selenium
